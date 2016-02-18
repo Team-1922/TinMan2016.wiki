@@ -1,0 +1,5 @@
+# Kevin M.
+### Feb. 17
+* Recreate the function for pixel density as a function of distance using the bigger images for added precision, but then scale back down to 1/4 resolution
+
+The encoder units for drive train rotational PID (previously called "lateral PID") are a measure of angle, however pixels are NOT.  To get pixels to encoder units, one must take the frustum of the camera (top-down view) and add an arc at the end of the far view plane.  One must then make a line between the vertex and the pixel point on the far frustum plane, then extend this line to the arc.  The arc has encoder units, the far view plane has pixels.  To get the actual number for encoder units, one must first find the angle, in degrees or radians, between the center of the window and the windage adjustment point.  This will create a triangle inside the frustum.  One must then find the angle created within the frustum by (HOW).  This angle can then be directly converted to encoder units via a configurable ratio.
